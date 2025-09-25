@@ -1,22 +1,137 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+const { title } = Astro.props;
+---
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title ?? "Planta de Yuca"}</title>
+
+    <!-- Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.4/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  </head>
+  <body class="font-sans bg-gray-50 text-gray-900 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <header class="bg-[#63594D]/90 text-white shadow-md fixed w-full z-50">
+      <nav class="container mx-auto flex justify-between items-center p-4">
+        <h1 class="text-xl font-bold animate-fadeIn">Planta de Yuca</h1>
+        <ul class="flex gap-4 md:gap-6">
+          <li><a href="/" class="btn-nav">Inicio</a></li>
+          <li><a href="/nosotros" class="btn-nav">Nosotros</a></li>
+          <li><a href="/produccion" class="btn-nav">Productos</a></li>
+          <li><a href="/servicios" class="btn-nav">Servicios</a></li>
+          <li><a href="/noticias" class="btn-nav">Noticias</a></li>
+          <li><a href="/contacto" class="btn-nav">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Contenido dinámico -->
+    <main class="flex-1 container mx-auto p-6 bg-white/80 rounded-xl shadow-lg mt-24 animate-fadeInUp">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#63594D]/90 text-white text-center py-8 mt-10 animate-fadeInUp delay-200">
+      <p>© {new Date().getFullYear()} Planta de Yuca - Todos los derechos reservados</p>
+      <div class="flex justify-center space-x-4 mt-4">
+        <a href="#" class="btn-social"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="btn-social"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="btn-social"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </footer>
+
+    <!-- Animaciones y estilos de botones -->
+    <style>
+      /* Animaciones generales */
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fadeInUp { animation: fadeInUp 1s ease forwards; }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fadeUp { animation: fadeUp 1s ease forwards; }
+
+      @keyframes fadeScale {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .animate-fadeScale { animation: fadeScale 1s ease forwards; }
+
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-400 { animation-delay: 0.4s; }
+
+      /* Navbar buttons */
+      .btn-nav {
+        position: relative;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border-radius: 0.375rem;
+      }
+      .btn-nav::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 0;
+        height: 2px;
+        background-color: #D6E4C3;
+        transition: width 0.3s ease;
+        border-radius: 1px;
+      }
+      .btn-nav:hover {
+        color: #D6E4C3;
+        transform: scale(1.05);
+      }
+      .btn-nav:hover::after {
+        width: 100%;
+      }
+
+      /* Hero button */
+      .btn-hero {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background-color: #D6E4C3;
+        color: #63594D;
+        font-weight: 600;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+      .btn-hero:hover {
+        background-color: #fff;
+        color: #63594D;
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      }
+
+      /* Footer social buttons */
+      .btn-social {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 9999px;
+        border: 2px solid #D6E4C3;
+        transition: all 0.3s ease;
+        color: #ffffff;
+        font-size: 1.25rem;
+      }
+      .btn-social:hover {
+        background-color: #D6E4C3;
+        color: #63594D;
+        transform: scale(1.1);
+      }
+    </style>
+  </body>
+</html>

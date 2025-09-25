@@ -1,0 +1,96 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Quiénes Somos - Planta de Yuca">
+
+  <!-- Hero inicial con animación -->
+  <section class="relative bg-[#EAE3D1] py-20 px-6 md:px-20 text-[#63594D] overflow-hidden">
+    <h1 class="text-4xl md:text-5xl font-bold mb-6 animate-fadeInDown">Quiénes Somos</h1>
+    <p class="text-lg md:text-xl max-w-3xl animate-fadeIn delay-200">
+      La <strong>Planta Industrializadora de Yuca del Municipio de Entre Ríos</strong> transforma la yuca en almidón y harina de alta calidad, promoviendo desarrollo sostenible y empleo local.
+    </p>
+  </section>
+
+  <!-- Datos clave de la empresa -->
+  <section class="py-16 px-6 md:px-20 bg-white">
+    <h2 class="text-3xl font-semibold mb-6 animate-fadeInUp">Datos Clave</h2>
+    <ul class="list-disc list-inside space-y-3 text-[#63594D]">
+      <li><strong>Nombre provisional:</strong> Planta Industrializadora de Yuca Municipio de Entre Ríos</li>
+      <li><strong>Proyecto de inversión por:</strong> Gobierno Nacional, Ministerio de Planificación del Desarrollo, FPS y G.A.M.E.R.</li>
+      <li><strong>Costo de inversión:</strong> Bs 18.576.937,19</li>
+    </ul>
+  </section>
+
+  <!-- Misión y Visión con animación lado a lado -->
+  <section class="py-16 px-6 md:px-20 bg-[#F5F5F0]">
+    <h2 class="text-3xl font-semibold mb-8 text-center animate-fadeInUp">Misión y Visión</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-[#D6E4C3] p-6 rounded-xl shadow-lg animate-fadeInLeft">
+        <h3 class="text-2xl font-bold mb-3">Misión</h3>
+        <p>
+          Procesar yuca y transformarla en almidón y harina de calidad para satisfacer la demanda regional y nacional, generando empleo y dinamizando la economía del municipio.
+        </p>
+      </div>
+      <div class="bg-[#D6E4C3] p-6 rounded-xl shadow-lg animate-fadeInRight">
+        <h3 class="text-2xl font-bold mb-3">Visión</h3>
+        <p>
+          Ser el principal proveedor de almidón y harina de yuca a nivel local, departamental y nacional, agregando valor a la producción de yuca y fomentando el desarrollo económico sostenible.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objetivos -->
+  <section class="py-16 px-6 md:px-20 bg-white">
+    <h2 class="text-3xl font-semibold mb-6 animate-fadeInUp">Objetivos</h2>
+    <ul class="list-decimal list-inside text-[#63594D] space-y-2 animate-fadeIn delay-200">
+      <li>Aumentar la productividad y crear empleo.</li>
+      <li>Integrar la producción agropecuaria con la industrialización.</li>
+      <li>Fomentar oportunidades de trabajo en zonas rurales y urbanas.</li>
+      <li>Ofrecer productos alimenticios nutritivos y accesibles.</li>
+    </ul>
+  </section>
+
+  <!-- Ubicación con mapa -->
+  <section class="py-16 px-6 md:px-20 bg-[#F5F5F0]">
+    <h2 class="text-3xl font-semibold mb-6 text-center animate-fadeInUp">Ubicación</h2>
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-2 text-[#63594D] animate-fadeInLeft">
+        <p><strong>Departamento:</strong> Cochabamba</p>
+        <p><strong>Provincia:</strong> Carrasco</p>
+        <p><strong>Municipio:</strong> Entre Ríos</p>
+        <p><strong>Localidad:</strong> Distrito 1, Bulo Bulo</p>
+        <p><strong>Latitud:</strong> 17°14'55.28"S</p>
+        <p><strong>Longitud:</strong> 64°22'24.02"O</p>
+      </div>
+      <div class="w-full h-64 md:h-80 animate-fadeInRight">
+        <iframe
+          src="https://www.google.com/maps?q=17.248689,-64.373339&z=15&output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animaciones CSS -->
+  <style>
+    .animate-fadeIn { animation: fadeIn 1s ease forwards; }
+    .animate-fadeInUp { animation: fadeInUp 1s ease forwards; }
+    .animate-fadeInDown { animation: fadeInDown 1s ease forwards; }
+    .animate-fadeInLeft { animation: fadeInLeft 1s ease forwards; }
+    .animate-fadeInRight { animation: fadeInRight 1s ease forwards; }
+    .delay-200 { animation-delay: 0.2s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeInLeft { from { opacity:0; transform: translateX(-30px);} to {opacity:1; transform:translateX(0);} }
+    @keyframes fadeInRight { from { opacity:0; transform: translateX(30px);} to {opacity:1; transform:translateX(0);} }
+  </style>
+
+</Layout>

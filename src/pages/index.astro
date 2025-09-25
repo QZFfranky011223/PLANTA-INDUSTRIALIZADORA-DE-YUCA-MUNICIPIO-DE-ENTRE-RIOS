@@ -1,11 +1,149 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio - Planta de Yuca">
+
+  <!-- Hero principal -->
+  <section id="inicio"
+           class="relative flex items-center justify-center min-h-screen bg-cover bg-center bg-no-repeat"
+           style="background-image: url('/assets/inicio.png');">
+    <!-- Capa oscura -->
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+    <!-- Contenido centrado -->
+    <div class="relative z-10 text-center text-white px-6">
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+        Bienvenidos a la <br />
+        <span class="text-[#D6E4C3] drop-shadow-lg">
+          <span class="animated-text">Planta Industrializadora de Yuca</span>
+        </span>
+      </h2>
+      <p class="max-w-2xl mx-auto text-lg sm:text-xl md:text-2xl mb-8 opacity-90 animate-fadeUp delay-200">
+        Transformamos la yuca en <strong>harina</strong> y <strong>almidón</strong> de calidad, generando empleo y desarrollo sostenible en Entre Ríos.
+      </p>
+      <a href="/nosotros" class="btn-hero animate-fadeUp delay-400">
+        Conócenos
+      </a>
+    </div>
+  </section>
+
+  <!-- Valores diferenciadores -->
+  <section class="py-20 bg-[#F5F5F0] text-center px-6">
+    <h3 class="text-3xl sm:text-4xl font-bold text-[#63594D] mb-10">¿Por qué elegirnos?</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div class="bg-white rounded-xl p-6 shadow hover:scale-105 transition animate-fadeUp delay-200">
+        <img src="/assets/inicio.png" alt="Calidad" class="w-16 md:w-20 mx-auto mb-4" />
+        <h4 class="font-bold text-lg text-[#63594D] mb-2">Calidad Garantizada</h4>
+        <p class="text-sm md:text-base">Procesamos la yuca con tecnología moderna para obtener productos nutritivos y confiables.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow hover:scale-105 transition animate-fadeUp delay-400">
+        <img src="/assets/image.png" alt="Empleo" class="w-16 md:w-20 mx-auto mb-4" />
+        <h4 class="font-bold text-lg text-[#63594D] mb-2">Generamos Empleo</h4>
+        <p class="text-sm md:text-base">Impulsamos la economía local creando oportunidades directas e indirectas.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow hover:scale-105 transition animate-fadeUp delay-600">
+        <img src="/assets/sostenible.png" alt="Sostenibilidad" class="w-16 md:w-20 mx-auto mb-4" />
+        <h4 class="font-bold text-lg text-[#63594D] mb-2">Desarrollo Sostenible</h4>
+        <p class="text-sm md:text-base">Contribuimos al crecimiento de Entre Ríos con responsabilidad social y ambiental.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos destacados -->
+  <section class="py-20 bg-[#E6F0D8] text-[#63594D] px-6">
+    <h3 class="text-3xl sm:text-4xl font-bold text-center mb-10">Nuestros Productos</h3>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <!-- Producto 1 -->
+      <li class="relative bg-white p-6 rounded-xl shadow-md overflow-hidden
+                 after:content-[''] after:absolute after:inset-0 after:border-2 after:border-[#63594D]
+                 after:rounded-xl after:opacity-0 after:scale-90 after:transition-all after:duration-500
+                 hover:after:opacity-100 hover:after:scale-100 animate-fadeUp delay-200">
+        <img src="/assets/producto1.png" alt="Almidón de Yuca" class="w-full h-48 object-cover rounded-md mb-4" />
+        <h4 class="text-xl font-semibold mb-2">Almidón de Yuca</h4>
+        <p class="text-sm mb-2">Ideal para repostería, panificación y usos industriales.</p>
+        <span class="font-bold">Precio: 50 Bs/Kg</span>
+      </li>
+
+      <!-- Producto 2 -->
+      <li class="relative bg-white p-6 rounded-xl shadow-md overflow-hidden
+                 after:content-[''] after:absolute after:inset-0 after:border-2 after:border-[#63594D]
+                 after:rounded-xl after:opacity-0 after:scale-90 after:transition-all after:duration-500
+                 hover:after:opacity-100 hover:after:scale-100 animate-fadeUp delay-400">
+        <img src="/assets/producto2.png" alt="Harina de Yuca" class="w-full h-48 object-cover rounded-md mb-4" />
+        <h4 class="text-xl font-semibold mb-2">Harina de Yuca</h4>
+        <p class="text-sm mb-2">Libre de gluten, perfecta para panes y galletas saludables.</p>
+        <span class="font-bold">Precio: 45 Bs/Kg</span>
+      </li>
+
+      <!-- Producto 3 -->
+      <li class="relative bg-white p-6 rounded-xl shadow-md overflow-hidden
+                 after:content-[''] after:absolute after:inset-0 after:border-2 after:border-[#63594D]
+                 after:rounded-xl after:opacity-0 after:scale-90 after:transition-all after:duration-500
+                 hover:after:opacity-100 hover:after:scale-100 animate-fadeUp delay-600">
+        <img src="/assets/producto1.png" alt="Chips de Yuca" class="w-full h-48 object-cover rounded-md mb-4" />
+        <h4 class="text-xl font-semibold mb-2">Chips de Yuca</h4>
+        <p class="text-sm mb-2">Crujientes, saludables y listos para disfrutar.</p>
+        <span class="font-bold">Precio: 20 Bs/bolsa</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Estilos y animaciones -->
+  <style>
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fadeUp { animation: fadeUp 1s ease forwards; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    .btn-hero {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: #D6E4C3;
+      color: #63594D;
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .btn-hero:hover {
+      background-color: #fff;
+      color: #63594D;
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .animated-text { display: inline-block; overflow: hidden; white-space: nowrap; }
+    .animated-text span { display: inline-block; opacity: 0; transform: translateY(20px); animation: letterFade 0.6s forwards; }
+    @keyframes letterFade { to { opacity: 1; transform: translateY(0); } }
+
+    li.relative::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid #63594D;
+      border-radius: 1rem;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.5s ease;
+    }
+    li.relative:hover::after { opacity: 1; transform: scale(1); }
+  </style>
+
+  <!-- Animación letra por letra -->
+  <script>
+    const textElement = document.querySelector('.animated-text');
+    if(textElement){
+      const text = textElement.textContent;
+      textElement.textContent = '';
+      text.split('').forEach((char, i) => {
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.style.animationDelay = `${i * 0.05}s`;
+        textElement.appendChild(span);
+      });
+    }
+  </script>
+
 </Layout>
